@@ -1,4 +1,4 @@
-import 'package:nook/domain/auth/use_cases/validate_username_use_case.dart';
+import 'package:nook/domain/auth/validation/username_validation_error.dart';
 
 /// The current username-completion form state.
 class UsernameState {

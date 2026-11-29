@@ -1,5 +1,5 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:nook/domain/auth/use_cases/validate_email_use_case.dart';
+import 'package:nook/domain/auth/validation/email_validation_error.dart';
 
 part 'login_state.freezed.dart';
 

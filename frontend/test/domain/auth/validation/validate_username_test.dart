@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nook/domain/auth/use_cases/validate_username_use_case.dart';
+import 'package:nook/domain/auth/validation/username_validation_error.dart';
+import 'package:nook/domain/auth/validation/validate_username.dart';
 
 void main() {
-  group('ValidateUsernameUseCase', () {
-    const validateUsername = ValidateUsernameUseCase();
-
+  group('validateUsername', () {
     test('returns every unmet username requirement', () {
       expect(validateUsername('Ja'), const [
         UsernameValidationError.tooShort,

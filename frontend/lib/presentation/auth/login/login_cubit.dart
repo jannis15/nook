@@ -3,31 +3,26 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nook/domain/auth/entities/oauth_provider.dart';
 import 'package:nook/domain/auth/use_cases/login_use_case.dart';
 import 'package:nook/domain/auth/use_cases/login_with_oauth_use_case.dart';
-import 'package:nook/domain/auth/use_cases/validate_email_use_case.dart';
+import 'package:nook/domain/auth/validation/validate_email.dart';
 import 'package:nook/presentation/auth/login/login_presentation_event.dart';
 import 'package:nook/presentation/auth/login/login_state.dart';
 
 /// Manages credentials and submission state for the login form.
 class LoginCubit extends Cubit<LoginState> with BlocPresentationMixin<LoginState, LoginPresentationEvent> {
   /// Default constructor.
-  LoginCubit({
-    required LoginUseCase login,
-    required LoginWithOAuthUseCase loginWithOAuth,
-    ValidateEmailUseCase validateEmail = const ValidateEmailUseCase(),
-  }) : _login = login,
-       _loginWithOAuth = loginWithOAuth,
-       _validateEmail = validateEmail,
-       super(const LoginState());
+  LoginCubit({required LoginUseCase login, required LoginWithOAuthUseCase loginWithOAuth})
+    : _login = login,
+      _loginWithOAuth = loginWithOAuth,
+      super(const LoginState());
 
   final LoginUseCase _login;
   final LoginWithOAuthUseCase _loginWithOAuth;
-  final ValidateEmailUseCase _validateEmail;
 
   /// Updates the email input with [value].
   void emailChanged(String value) {
     final email = value.trim();
 
-    emit(state.copyWith(email: email, emailError: state.emailError == null ? null : _validateEmail(email)));
+    emit(state.copyWith(email: email, emailError: state.emailError == null ? null : validateEmail(email)));
   }
 
   /// Starts OAuth authentication with [provider].
@@ -55,7 +50,7 @@ class LoginCubit extends Cubit<LoginState> with BlocPresentationMixin<LoginState
       return false;
     }
 
-    final emailError = _validateEmail(state.email);
+    final emailError = validateEmail(state.email);
     final passwordError = _validatePassword(state.password);
     final nextState = state.copyWith(emailError: emailError, passwordError: passwordError);
 

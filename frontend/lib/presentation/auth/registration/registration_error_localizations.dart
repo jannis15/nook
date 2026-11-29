@@ -1,6 +1,6 @@
-import 'package:nook/domain/auth/use_cases/validate_email_use_case.dart';
-import 'package:nook/domain/auth/use_cases/validate_password_use_case.dart';
-import 'package:nook/domain/auth/use_cases/validate_username_use_case.dart';
+import 'package:nook/domain/auth/validation/email_validation_error.dart';
+import 'package:nook/domain/auth/validation/password_validation_error.dart';
+import 'package:nook/domain/auth/validation/username_validation_error.dart';
 import 'package:nook/presentation/auth/registration/registration_presentation_event.dart';
 import 'package:nook/presentation/l10n/generated/app_localizations.dart';
 

@@ -1,10 +1,8 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:nook/domain/profile/entities/app_profile.dart';
-import 'package:nook/domain/profile/use_cases/generate_initials_use_case.dart';
+import 'package:nook/presentation/utils/generate_initials.dart';
 
 part 'main_app_bar_state.freezed.dart';
-
-const _generateInitials = GenerateInitialsUseCase();
 
 @freezed
 /// State displayed by the main app bar.
@@ -35,5 +33,5 @@ abstract class MainAppBarUser with _$MainAppBarUser {
   String get name => displayName ?? 'User';
 
   /// The initials derived from [name].
-  String get initials => _generateInitials(name);
+  String get initials => generateInitials(name);
 }

@@ -1,10 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nook/domain/auth/use_cases/validate_password_use_case.dart';
+import 'package:nook/domain/auth/validation/password_validation_error.dart';
+import 'package:nook/domain/auth/validation/validate_password.dart';
 
 void main() {
-  group('ValidatePasswordUseCase', () {
-    const validatePassword = ValidatePasswordUseCase();
-
+  group('validatePassword', () {
     test('returns every unmet password requirement', () {
       expect(validatePassword('short'), const [
         PasswordValidationError.tooShort,

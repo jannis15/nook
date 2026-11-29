@@ -81,6 +81,7 @@
     - Exactly **one method**: `call()`
     - Constructed in a dedicated provider layer
     - Passed via `BuildContext` into cubits
+- Use plain functions for pure calculations and validation; keep them in the layer that owns the rule.
 
 ---
 

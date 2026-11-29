@@ -3,9 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:multiple_result/multiple_result.dart';
 import 'package:nook/domain/auth/entities/registration_failure.dart';
 import 'package:nook/domain/auth/use_cases/register_use_case.dart';
-import 'package:nook/domain/auth/use_cases/validate_email_use_case.dart';
-import 'package:nook/domain/auth/use_cases/validate_password_use_case.dart';
-import 'package:nook/domain/auth/use_cases/validate_username_use_case.dart';
+import 'package:nook/domain/auth/validation/email_validation_error.dart';
+import 'package:nook/domain/auth/validation/password_validation_error.dart';
+import 'package:nook/domain/auth/validation/username_validation_error.dart';
+import 'package:nook/domain/auth/validation/validate_email.dart';
+import 'package:nook/domain/auth/validation/validate_password.dart';
+import 'package:nook/domain/auth/validation/validate_username.dart';
 import 'package:nook/presentation/auth/registration/registration_presentation_event.dart';
 import 'package:nook/presentation/auth/registration/registration_state.dart';
 
@@ -13,21 +16,9 @@ import 'package:nook/presentation/auth/registration/registration_state.dart';
 class RegistrationCubit extends Cubit<RegistrationState>
     with BlocPresentationMixin<RegistrationState, RegistrationPresentationEvent> {
   /// Default constructor.
-  RegistrationCubit({
-    required RegisterUseCase register,
-    ValidateEmailUseCase validateEmail = const ValidateEmailUseCase(),
-    ValidatePasswordUseCase validatePassword = const ValidatePasswordUseCase(),
-    ValidateUsernameUseCase validateUsername = const ValidateUsernameUseCase(),
-  }) : _register = register,
-       _validateEmail = validateEmail,
-       _validatePassword = validatePassword,
-       _validateUsername = validateUsername,
-       super(const RegistrationState());
+  RegistrationCubit({required RegisterUseCase register}) : _register = register, super(const RegistrationState());
 
   final RegisterUseCase _register;
-  final ValidateEmailUseCase _validateEmail;
-  final ValidatePasswordUseCase _validatePassword;
-  final ValidateUsernameUseCase _validateUsername;
 
   /// Updates the username input with [value].
   void usernameChanged(String value) {
@@ -35,7 +26,7 @@ class RegistrationCubit extends Cubit<RegistrationState>
     emit(
       _stateWith(
         username: username,
-        usernameErrors: state.usernameErrors.isEmpty ? const [] : _validateUsername(username),
+        usernameErrors: state.usernameErrors.isEmpty ? const [] : validateUsername(username),
         updateUsernameErrors: true,
       ),
     );
@@ -47,7 +38,7 @@ class RegistrationCubit extends Cubit<RegistrationState>
     emit(
       _stateWith(
         email: email,
-        emailError: state.emailError == null ? null : _validateEmail(email),
+        emailError: state.emailError == null ? null : validateEmail(email),
         updateEmailError: true,
       ),
     );
@@ -58,7 +49,7 @@ class RegistrationCubit extends Cubit<RegistrationState>
     emit(
       _stateWith(
         password: value,
-        passwordErrors: state.passwordErrors.isEmpty ? const [] : _validatePassword(value),
+        passwordErrors: state.passwordErrors.isEmpty ? const [] : validatePassword(value),
         updatePasswordErrors: true,
       ),
     );
@@ -70,9 +61,9 @@ class RegistrationCubit extends Cubit<RegistrationState>
       return;
     }
 
-    final usernameErrors = _validateUsername(state.username);
-    final emailError = _validateEmail(state.email);
-    final passwordErrors = _validatePassword(state.password);
+    final usernameErrors = validateUsername(state.username);
+    final emailError = validateEmail(state.email);
+    final passwordErrors = validatePassword(state.password);
     final nextState = _stateWith(
       usernameErrors: usernameErrors,
       emailError: emailError,
