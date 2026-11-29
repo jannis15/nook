@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nook/presentation/gen/assets.gen.dart';
+import 'package:nook/assets/assets.gen.dart';
 
 /// Displays the Tanuki mark using the active icon colour.
 class TanukiButtonIcon extends StatelessWidget {

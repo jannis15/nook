@@ -43,7 +43,7 @@ dev_dependencies:
   json_serializable: ^6.11.3
 
 flutter_gen:
-  output: lib/presentation/gen/
+  output: lib/assets/
   line_length: 120
   integrations:
     flutter_svg: true

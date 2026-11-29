@@ -39,3 +39,6 @@ frontend/.idea/*
 frontend/.idea/runConfigurations/*
 !frontend/.idea/runConfigurations/main_dart.xml
 *.iml
+
+# Local sketches
+/sketches/
