@@ -33,8 +33,9 @@ class ProfileRepositoryImpl implements ProfileRepository {
   @override
   ValueStream<ProfileFailure?> get ownProfileFailure => _ownProfileFailure.stream;
 
+  /// Saves the username and refreshes the current profile.
   @override
-  Future<Result<Unit, ProfileFailure>> completeUsername(String username) async {
+  Future<Result<Unit, ProfileFailure>> saveUsername(String username) async {
     try {
       await _dio.patch<Map<String, Object?>>('/profiles/me/username', data: {'username': username});
       return _refreshOwnProfile();

@@ -4,7 +4,6 @@ import 'package:auto_route/auto_route.dart';
 import 'package:bloc_presentation/bloc_presentation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:nook/domain/profile/use_cases/complete_username_use_case.dart';
 import 'package:nook/presentation/auth/registration/registration_error_localizations.dart';
 import 'package:nook/presentation/auth/username/username_cubit.dart';
 import 'package:nook/presentation/auth/username/username_presentation_event.dart';
@@ -22,7 +21,7 @@ class UsernamePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => UsernameCubit(completeUsername: context.read<CompleteUsernameUseCase>()),
+      create: (context) => UsernameCubit(saveUsername: context.read()),
       child: BlocPresentationListener<UsernameCubit, UsernamePresentationEvent>(
         listener: (context, event) {
           switch (event) {

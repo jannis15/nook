@@ -11,8 +11,8 @@ abstract interface class ProfileRepository {
   /// The latest failure while loading the current user's profile.
   ValueStream<ProfileFailure?> get ownProfileFailure;
 
-  /// Sets the username for the authenticated user's profile.
-  Future<Result<Unit, ProfileFailure>> completeUsername(String username);
+  /// Saves the username for the authenticated user's profile.
+  Future<Result<Unit, ProfileFailure>> saveUsername(String username);
 
   /// Reloads the authenticated user's profile.
   Future<Result<Unit, ProfileFailure>> refreshOwnProfile();
