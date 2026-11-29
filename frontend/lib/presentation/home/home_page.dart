@@ -6,7 +6,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:nook/config/app_breakpoints.dart';
-import 'package:nook/config/app_router.dart';
 import 'package:nook/domain/media/entities/media.dart';
 import 'package:nook/domain/media/entities/media_failure.dart';
 import 'package:nook/domain/media/entities/supported_media_file_types.dart';
@@ -23,6 +22,7 @@ import 'package:nook/presentation/home/widgets/floating_media_action_bar.dart';
 import 'package:nook/presentation/home/widgets/media_library_action_bar.dart';
 import 'package:nook/presentation/home/widgets/media_library_sliver.dart';
 import 'package:nook/presentation/l10n/app_localizations_context.dart';
+import 'package:nook/presentation/routing/app_router.dart';
 import 'package:nook/presentation/utils/app_notification.dart';
 import 'package:nook/presentation/utils/build_context_layout.dart';
 

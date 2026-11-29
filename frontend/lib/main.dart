@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:nook/config/app_env.dart';
-import 'package:nook/config/app_router.dart';
 import 'package:nook/config/app_theme.dart';
 import 'package:nook/data/api/api_client.dart';
 import 'package:nook/data/auth/auth_repository_supabase.dart';
@@ -32,6 +31,7 @@ import 'package:nook/domain/profile/use_cases/save_username_use_case.dart';
 import 'package:nook/domain/profile/use_cases/watch_own_profile_use_case.dart';
 import 'package:nook/presentation/l10n/app_localizations_context.dart';
 import 'package:nook/presentation/l10n/generated/app_localizations.dart';
+import 'package:nook/presentation/routing/app_router.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:toastification/toastification.dart';
 

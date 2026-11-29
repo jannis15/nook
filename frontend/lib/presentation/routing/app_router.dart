@@ -1,6 +1,5 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/widgets.dart';
-import 'package:nook/config/auth_route_guards.dart';
 import 'package:nook/domain/auth/use_cases/watch_identity_use_case.dart';
 import 'package:nook/domain/media/entities/media.dart';
 import 'package:nook/domain/profile/use_cases/watch_own_profile_use_case.dart';
@@ -11,6 +10,9 @@ import 'package:nook/presentation/auth/username/username_page.dart';
 import 'package:nook/presentation/auth/verification/email_verification_page.dart';
 import 'package:nook/presentation/home/home_page.dart';
 import 'package:nook/presentation/media/media_detail_page.dart';
+import 'package:nook/presentation/routing/guards/auth_route_guard.dart';
+import 'package:nook/presentation/routing/guards/guest_route_guard.dart';
+import 'package:nook/presentation/routing/guards/username_route_guard.dart';
 
 part 'app_router.gr.dart';
 
